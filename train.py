@@ -37,12 +37,31 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+def print_and_log(message):
+    print(message)
+    logger.error(message)
+    
+def print_data_information(data, message):
+    print_and_log(f"************************* {message} *************************")
+    print_and_log(f"Len {len(data.train_data)}")
+    print_and_log(f"# of features {len(data.train_data.columns)}")
+    print_and_log(f"First row: {data.train_data.iloc[0].to_dict()}")
+
 
 def main():
     client = DswClient()
 
     # 1. Get data from Pyramid
     data = client.get_data(flow_type="Experiment")
+    print_data_information(data, "Default data")
+    custom_ds_data = client.get_data(flow_type="Experiment", downsampling=client.get_algorithm_parameters()["custom_ds"]);
+    print_data_information(custom_ds_data, "with custom data sampling")
+    custom_rs_data = client.get_data(flow_type="Experiment", resampling=client.get_algorithm_parameters()["custom_rs"]);
+    print_data_information(custom_rs_data, "with custom resampling")
+    custom_fe_data = client.get_data(flow_type="Experiment", feature_engineering=client.get_algorithm_parameters()["custom_fe"])
+    print_data_information(custom_fe_data, "with custom feature engineering")
+    #custom_fh_data = client.get_data(flow_type="Experiment", feature_handling=client.get_algorithm_parameters()["custom_fh"])
+    #print_data_information(custom_fh_data, "with custom feature handling")
 
     target = data.target_column
     X_train = data.train_data.drop(columns=[target])
