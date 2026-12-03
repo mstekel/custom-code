@@ -37,9 +37,18 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+from datetime import datetime
+
+LOG_FILE_PATH = f"/tmp/dsw_custom_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log"
+
 def print_and_log(message):
     print(message)
     logger.error(message)
+    try:
+        with open(LOG_FILE_PATH, "a", encoding="utf-8") as f:
+            f.write(f"{datetime.now().isoformat()} {message}\n")
+    except Exception:
+        pass  # never let file logging break the task
     
 def print_data_information(data, message):
     print_and_log(f"************************* {message} *************************")
