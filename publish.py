@@ -38,7 +38,19 @@ logger = logging.getLogger(__name__)
 def main():
     client = DswClient()
 
-    data = client.get_data()
+    # 1. Get data from Pyramid
+    data = client.get_data(flow_type="Experiment")
+    print_data_information(data, "Default data")
+    custom_ds_data = client.get_data(flow_type="Experiment", downsampling=client.get_algorithm_parameters()["custom_ds"])
+    print_data_information(custom_ds_data, "with custom data sampling")
+    custom_rs_data = client.get_data(flow_type="Experiment", resampling=client.get_algorithm_parameters()["custom_rs"])
+    print_data_information(custom_rs_data, "with custom resampling")
+    custom_fe_data = client.get_data(flow_type="Experiment", feature_engineering=client.get_algorithm_parameters()["custom_fe"])
+    print_data_information(custom_fe_data, "with custom feature engineering")
+    custom_fr_data = client.get_data(flow_type="Experiment", feature_reduction=client.get_algorithm_parameters()["custom_fr"])
+    print_data_information(custom_fr_data, "with custom feature reduction")
+    custom_fh_data = client.get_data(flow_type="Experiment", feature_handling=client.get_algorithm_parameters()["custom_fh"])
+    print_data_information(custom_fh_data, "with custom feature handling")
 
     features = data.train_data.drop(columns=[data.target_column])
     target = data.train_data[data.target_column]
