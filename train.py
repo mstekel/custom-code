@@ -1,4 +1,5 @@
-mple DSW user script.
+"""
+Sample DSW user script.
 
 Fetches train/test data for the current experiment from Pyramid, trains a
 classifier, reports evaluation metrics back to Pyramid, and stages the
