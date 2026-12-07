@@ -60,15 +60,15 @@ def main():
     client = DswClient()
 
     # 1. Get data from Pyramid
-    data = client.get_data(flow_type="Experiment")
+    data = client.get_data()
     print_data_information(data, "Default data")
-    custom_ds_data = client.get_data(flow_type="Experiment", downsampling=client.get_algorithm_parameters()["custom_ds"])
+    custom_ds_data = client.get_data(downsampling=client.get_algorithm_parameters()["custom_ds"])
     print_data_information(custom_ds_data, "with custom data sampling")
-    custom_rs_data = client.get_data(flow_type="Experiment", resampling=client.get_algorithm_parameters()["custom_rs"])
+    custom_rs_data = client.get_data(resampling=client.get_algorithm_parameters()["custom_rs"])
     print_data_information(custom_rs_data, "with custom resampling")
-    custom_fe_data = client.get_data(flow_type="Experiment", feature_engineering=client.get_algorithm_parameters()["custom_fe"])
+    custom_fe_data = client.get_data(feature_engineering=client.get_algorithm_parameters()["custom_fe"])
     print_data_information(custom_fe_data, "with custom feature engineering")
-    custom_fh_data = client.get_data(flow_type="Experiment", feature_handling=client.get_algorithm_parameters()["custom_fh"])
+    custom_fh_data = client.get_data(feature_handling=client.get_algorithm_parameters()["custom_fh"])
     print_data_information(custom_fh_data, "with custom feature handling")
 
     features = data.train_data.drop(columns=[data.target_column])
