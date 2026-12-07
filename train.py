@@ -1,5 +1,4 @@
-"""
-Example DSW user script.
+mple DSW user script.
 
 Fetches train/test data for the current experiment from Pyramid, trains a
 classifier, reports evaluation metrics back to Pyramid, and stages the
@@ -11,6 +10,7 @@ callback port, flow type, split number) automatically from CLI args /
 the DSW launch configuration - no manual wiring required.
 """
 
+from datetime import datetime
 import logging
 import sys
 import time
@@ -37,10 +37,19 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+LOG_FILE_PATH = f"/tmp/dsw_custom_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log"
+
+
 def print_and_log(message):
     print(message)
     logger.error(message)
-    
+    try:
+        with open(LOG_FILE_PATH, "a", encoding="utf-8") as f:
+            f.write(f"{datetime.now().isoformat()} {message}\n")
+    except Exception:
+        pass  # never let file logging break the task
+
+
 def print_data_information(data, message):
     print_and_log(f"************************* {message} *************************")
     print_and_log(f"Len {len(data.train_data)}")
@@ -54,9 +63,9 @@ def main():
     # 1. Get data from Pyramid
     data = client.get_data(flow_type="Experiment")
     print_data_information(data, "Default data")
-    custom_ds_data = client.get_data(flow_type="Experiment", downsampling=client.get_algorithm_parameters()["custom_ds"]);
+    custom_ds_data = client.get_data(flow_type="Experiment", downsampling=client.get_algorithm_parameters()["custom_ds"])
     print_data_information(custom_ds_data, "with custom data sampling")
-    custom_rs_data = client.get_data(flow_type="Experiment", resampling=client.get_algorithm_parameters()["custom_rs"]);
+    custom_rs_data = client.get_data(flow_type="Experiment", resampling=client.get_algorithm_parameters()["custom_rs"])
     print_data_information(custom_rs_data, "with custom resampling")
     custom_fe_data = client.get_data(flow_type="Experiment", feature_engineering=client.get_algorithm_parameters()["custom_fe"])
     print_data_information(custom_fe_data, "with custom feature engineering")
