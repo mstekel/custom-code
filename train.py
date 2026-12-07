@@ -70,8 +70,6 @@ def main():
     print_data_information(custom_rs_data, "with custom resampling")
     custom_fe_data = client.get_data(flow_type="Experiment", feature_engineering=client.get_algorithm_parameters()["custom_fe"])
     print_data_information(custom_fe_data, "with custom feature engineering")
-    custom_fr_data = client.get_data(flow_type="Experiment", feature_reduction=client.get_algorithm_parameters()["custom_fr"])
-    print_data_information(custom_fr_data, "with custom feature reduction")
     custom_fh_data = client.get_data(flow_type="Experiment", feature_handling=client.get_algorithm_parameters()["custom_fh"])
     print_data_information(custom_fh_data, "with custom feature handling")
 
