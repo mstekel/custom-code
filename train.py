@@ -64,14 +64,19 @@ def main():
     # 1. Get data from Pyramid
     data = client.get_data(flow_type="Experiment")
     print_data_information(data, "Default data")
-    custom_ds_data = client.get_data(flow_type="Experiment", downsampling=client.get_algorithm_parameters()["custom_ds"])
-    print_data_information(custom_ds_data, "with custom data sampling")
-    custom_rs_data = client.get_data(flow_type="Experiment", resampling=client.get_algorithm_parameters()["custom_rs"])
-    print_data_information(custom_rs_data, "with custom resampling")
-    custom_fe_data = client.get_data(flow_type="Experiment", feature_engineering=client.get_algorithm_parameters()["custom_fe"])
-    print_data_information(custom_fe_data, "with custom feature engineering")
-    custom_fh_data = client.get_data(flow_type="Experiment", feature_handling=client.get_algorithm_parameters()["custom_fh"])
-    print_data_information(custom_fh_data, "with custom feature handling")
+    algo_params = client.get_algorithm_parameters()
+    custom_options = [
+        ("custom_ds", "downsampling", "with custom data sampling"),
+        ("custom_rs", "resampling", "with custom resampling"),
+        ("custom_fe", "feature_engineering", "with custom feature engineering"),
+        ("custom_fh", "feature_handling", "with custom feature handling"),
+    ]
+    for param_name, kwarg, description in custom_options:
+        value = algo_params.get(param_name)
+        if value is None:
+            continue  # optional parameter not provided
+        custom_data = client.get_data(flow_type="Experiment", **{kwarg: value})
+        print_data_information(custom_data, description)
 
     target = data.target_column
     X_train = data.train_data.drop(columns=[target])
