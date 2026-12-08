@@ -22,6 +22,7 @@ the DSW launch configuration - no manual wiring required.
 
 import logging
 import sys
+import json
 
 _stdout_handler = logging.StreamHandler(sys.stdout)
 _stdout_handler.addFilter(lambda r: r.levelno < logging.WARNING)
@@ -78,7 +79,9 @@ def score_rows_individually(model, class_labels, values):
 
 def main():
     client = DswClient()
-
+    params = client.get_algorithm_parameters()
+    with open("/tmp/params.json", "w") as f:
+        json.dump(params, f, indent=2)
     model = client.get_model()
     logger.info(f"Model type: {type(model).__name__}")
     if hasattr(model, 'feature_names_in_'):
